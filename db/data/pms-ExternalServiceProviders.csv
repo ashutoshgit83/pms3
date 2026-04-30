@@ -1,0 +1,9 @@
+ID;name;supplierNumber;country;portfolioLevel;resourcePool;classification;hcbLcb;criteria;isOEM;isRateCard;initialBudget;currentBudget;pendingInvoices;chapterArea_ID;createdBy;createdAt
+esp01;TechCorp Solutions;SUP-1001;Germany;Strategic;Pool A;Tier 1;HCB;ISO 27001 certified;false;true;500000;420000;3;ca01;admin;2025-01-10T09:00:00Z
+esp02;CloudBase AG;SUP-1002;Germany;Preferred;Pool B;Tier 1;HCB;AWS certified partner;false;false;350000;310000;2;ca02;admin;2025-01-12T09:00:00Z
+esp03;DataMinds Ltd;SUP-1003;India;Standard;Pool C;Tier 2;LCB;Data analytics specialist;false;false;200000;185000;1;ca03;admin;2025-01-15T09:00:00Z
+esp04;QualityFirst GmbH;SUP-1004;Germany;Strategic;Pool A;Tier 1;HCB;ISTQB certified;true;false;280000;250000;2;ca04;admin;2025-02-01T09:00:00Z
+esp05;SecureNet Inc;SUP-1005;USA;Preferred;Pool B;Tier 1;HCB;CISSP certified;false;true;400000;370000;1;ca05;admin;2025-02-05T09:00:00Z
+esp06;InnoSoft Pvt;SUP-1006;India;Standard;Pool C;Tier 2;LCB;Agile certified;false;false;150000;130000;0;ca01;admin;2025-02-10T09:00:00Z
+esp07;GlobalDev Services;SUP-1007;Poland;Preferred;Pool B;Tier 2;LCB;SAP Gold Partner;true;true;320000;290000;4;ca01;admin;2025-03-01T09:00:00Z
+esp08;NexGen Systems;SUP-1008;Germany;Strategic;Pool A;Tier 1;HCB;Microsoft certified;false;false;450000;400000;2;ca02;admin;2025-03-05T09:00:00Z

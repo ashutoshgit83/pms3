@@ -1,0 +1,11 @@
+ID;name;createdBy;createdAt
+cap01;Java Development;admin;2025-01-15T10:00:00Z
+cap02;SAP ABAP;admin;2025-01-15T10:00:00Z
+cap03;Cloud Architecture;admin;2025-01-20T10:00:00Z
+cap04;DevOps;admin;2025-02-01T10:00:00Z
+cap05;Data Engineering;admin;2025-02-10T10:00:00Z
+cap06;Machine Learning;admin;2025-02-15T10:00:00Z
+cap07;UI/UX Design;admin;2025-03-01T10:00:00Z
+cap08;Cybersecurity;admin;2025-03-05T10:00:00Z
+cap09;SAP Fiori;admin;2025-03-10T10:00:00Z
+cap10;Test Automation;admin;2025-03-15T10:00:00Z

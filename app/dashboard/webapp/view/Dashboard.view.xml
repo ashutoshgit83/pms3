@@ -1,0 +1,125 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:l="sap.ui.layout"
+    xmlns:viz="sap.viz.ui5.controls"
+    xmlns:vizData="sap.viz.ui5.data"
+    xmlns:vizFeeds="sap.viz.ui5.controls.common.feeds"
+    controllerName="pms.dashboard.controller.Dashboard">
+
+    <App id="app">
+        <Page title="Partner Management System - Dashboard" class="sapUiResponsiveContentPadding">
+            <content>
+                <!-- KPI Cards Row -->
+                <l:Grid defaultSpan="XL3 L3 M6 S12" class="sapUiSmallMarginTop">
+                    <f:Card class="sapUiSmallMargin">
+                        <f:header>
+                            <f:headers.NumericHeader
+                                title="Total Suppliers"
+                                number="{dashboard>/totalSuppliers}"
+                                subtitle="Active ESPs"
+                                state="Good" />
+                        </f:header>
+                    </f:Card>
+                    <f:Card class="sapUiSmallMargin">
+                        <f:header>
+                            <f:headers.NumericHeader
+                                title="Pending Orders"
+                                number="{dashboard>/pendingOrderCount}"
+                                subtitle="Open orders"
+                                state="Warning" />
+                        </f:header>
+                    </f:Card>
+                    <f:Card class="sapUiSmallMargin">
+                        <f:header>
+                            <f:headers.NumericHeader
+                                title="ESPs with Pending Orders"
+                                number="{dashboard>/suppliersWithPendingOrders}"
+                                subtitle="Suppliers awaiting payment"
+                                state="Warning" />
+                        </f:header>
+                    </f:Card>
+                    <f:Card class="sapUiSmallMargin">
+                        <f:header>
+                            <f:headers.NumericHeader
+                                title="ESPs with BP26 Budget"
+                                number="{dashboard>/suppliersWithBP26Budget}"
+                                subtitle="Budget planned"
+                                state="Good" />
+                        </f:header>
+                    </f:Card>
+                </l:Grid>
+
+                <!-- Budget Overview Cards -->
+                <l:Grid defaultSpan="XL6 L6 M12 S12" class="sapUiSmallMarginTop">
+                    <f:Card class="sapUiSmallMargin">
+                        <f:header>
+                            <f:headers.NumericHeader
+                                title="Total Budget"
+                                number="{dashboard>/totalBudget}"
+                                scale="EUR"
+                                subtitle="Sum of all initial budgets"
+                                state="Good" />
+                        </f:header>
+                    </f:Card>
+                    <f:Card class="sapUiSmallMargin">
+                        <f:header>
+                            <f:headers.NumericHeader
+                                title="Current Budget"
+                                number="{dashboard>/currentBudget}"
+                                scale="EUR"
+                                subtitle="Remaining budget"
+                                state="Information" />
+                        </f:header>
+                    </f:Card>
+                </l:Grid>
+
+                <!-- Charts Row -->
+                <l:Grid defaultSpan="XL6 L6 M12 S12" class="sapUiMediumMarginTop">
+                    <!-- BP vs Forecast Chart -->
+                    <Panel headerText="Business Plan vs. Current Forecast" class="sapUiSmallMargin">
+                        <viz:VizFrame id="bpVsForecastChart" vizType="dual_bar" height="350px" width="100%">
+                            <viz:dataset>
+                                <vizData:FlattenedDataset data="{dashboard>/budgetData}">
+                                    <vizData:dimensions>
+                                        <vizData:DimensionDefinition name="Chapter Area" value="{dashboard>chapterArea}" />
+                                    </vizData:dimensions>
+                                    <vizData:measures>
+                                        <vizData:MeasureDefinition name="Business Plan" value="{dashboard>businessPlan}" />
+                                        <vizData:MeasureDefinition name="Current Forecast" value="{dashboard>currentForecast}" />
+                                    </vizData:measures>
+                                </vizData:FlattenedDataset>
+                            </viz:dataset>
+                            <viz:feeds>
+                                <vizFeeds:FeedItem type="Measure" uid="valueAxis" values="Business Plan,Current Forecast" />
+                                <vizFeeds:FeedItem type="Dimension" uid="categoryAxis" values="Chapter Area" />
+                            </viz:feeds>
+                        </viz:VizFrame>
+                    </Panel>
+
+                    <!-- Ordered vs Invoiced Chart -->
+                    <Panel headerText="Ordered vs. Invoiced ESPs" class="sapUiSmallMargin">
+                        <viz:VizFrame id="orderedVsInvoicedChart" vizType="dual_bar" height="350px" width="100%">
+                            <viz:dataset>
+                                <vizData:FlattenedDataset data="{dashboard>/budgetData}">
+                                    <vizData:dimensions>
+                                        <vizData:DimensionDefinition name="Chapter Area" value="{dashboard>chapterArea}" />
+                                    </vizData:dimensions>
+                                    <vizData:measures>
+                                        <vizData:MeasureDefinition name="Ordered" value="{dashboard>orderedAmount}" />
+                                        <vizData:MeasureDefinition name="Invoiced" value="{dashboard>invoicedAmount}" />
+                                    </vizData:measures>
+                                </vizData:FlattenedDataset>
+                            </viz:dataset>
+                            <viz:feeds>
+                                <vizFeeds:FeedItem type="Measure" uid="valueAxis" values="Ordered,Invoiced" />
+                                <vizFeeds:FeedItem type="Dimension" uid="categoryAxis" values="Chapter Area" />
+                            </viz:feeds>
+                        </viz:VizFrame>
+                    </Panel>
+                </l:Grid>
+            </content>
+        </Page>
+    </App>
+</mvc:View>

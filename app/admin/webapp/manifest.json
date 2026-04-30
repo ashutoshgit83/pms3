@@ -1,0 +1,87 @@
+{
+  "_version": "1.65.0",
+  "sap.app": {
+    "id": "pms.admin",
+    "type": "application",
+    "title": "Admin - Partner Management",
+    "description": "Admin area for ESP and Capability management",
+    "applicationVersion": { "version": "1.0.0" },
+    "dataSources": {
+      "mainService": {
+        "uri": "../../odata/v4/admin/",
+        "type": "OData",
+        "settings": { "odataVersion": "4.0" }
+      }
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.120.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.f": {},
+        "sap.fe.templates": {}
+      }
+    },
+    "models": {
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      }
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router"
+      },
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name": "CapabilityList",
+          "target": "CapabilityList"
+        },
+        {
+          "pattern": "Capabilities({key}):?query:",
+          "name": "CapabilityObjectPage",
+          "target": "CapabilityObjectPage"
+        }
+      ],
+      "targets": {
+        "CapabilityList": {
+          "type": "Component",
+          "id": "CapabilityList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/Capabilities",
+              "variantManagement": "Page",
+              "initialLoad": "Enabled",
+              "navigation": {
+                "Capabilities": {
+                  "detail": { "route": "CapabilityObjectPage" }
+                }
+              }
+            }
+          }
+        },
+        "CapabilityObjectPage": {
+          "type": "Component",
+          "id": "CapabilityObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "contextPath": "/Capabilities",
+              "editableHeaderContent": false
+            }
+          }
+        }
+      }
+    }
+  }
+}

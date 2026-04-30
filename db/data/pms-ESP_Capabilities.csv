@@ -1,0 +1,15 @@
+ID;esp_ID;capability_ID
+ec01;esp01;cap01
+ec02;esp01;cap04
+ec03;esp02;cap03
+ec04;esp02;cap04
+ec05;esp03;cap05
+ec06;esp03;cap06
+ec07;esp04;cap10
+ec08;esp05;cap08
+ec09;esp06;cap01
+ec10;esp06;cap09
+ec11;esp07;cap02
+ec12;esp07;cap09
+ec13;esp08;cap03
+ec14;esp08;cap04

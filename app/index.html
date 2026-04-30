@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partner Management System</title>
+    <style>
+        body { font-family: '72', Arial, sans-serif; background: #f5f6f7; margin: 0; padding: 40px; }
+        .container { max-width: 900px; margin: 0 auto; }
+        h1 { color: #354a5f; margin-bottom: 8px; }
+        p.subtitle { color: #6a7d8c; margin-bottom: 40px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .card { background: white; border-radius: 12px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); transition: transform 0.2s; text-decoration: none; color: inherit; }
+        .card:hover { transform: translateY(-3px); box-shadow: 0 4px 16px rgba(0,0,0,0.12); }
+        .card h3 { color: #0a6ed1; margin: 0 0 8px 0; }
+        .card p { color: #6a7d8c; margin: 0; font-size: 14px; }
+        .card .icon { font-size: 32px; margin-bottom: 12px; }
+        .api-section { margin-top: 50px; padding-top: 30px; border-top: 1px solid #e0e0e0; }
+        .api-section h2 { color: #354a5f; }
+        .api-link { display: inline-block; margin: 4px 8px 4px 0; padding: 6px 12px; background: #e8f4fd; color: #0a6ed1; border-radius: 6px; text-decoration: none; font-size: 13px; }
+        .api-link:hover { background: #0a6ed1; color: white; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🤝 Partner Management System</h1>
+        <p class="subtitle">Proof of Concept — Centralized ESP Management</p>
+        
+        <div class="grid">
+            <a class="card" href="./dashboard/webapp/index.html">
+                <div class="icon">📊</div>
+                <h3>Dashboard</h3>
+                <p>KPI overview, budget charts, and analytics for all chapter areas</p>
+            </a>
+            <a class="card" href="./esp-list/webapp/index.html">
+                <div class="icon">📋</div>
+                <h3>ESP List</h3>
+                <p>Browse, search, and filter all External Service Providers</p>
+            </a>
+            <a class="card" href="./pending-orders/webapp/index.html">
+                <div class="icon">📦</div>
+                <h3>Pending Orders</h3>
+                <p>Track and manage pending invoices and orders</p>
+            </a>
+            <a class="card" href="./admin/webapp/index.html">
+                <div class="icon">⚙️</div>
+                <h3>Admin Area</h3>
+                <p>Manage ESPs, capabilities, and system configuration</p>
+            </a>
+        </div>
+
+        <div class="api-section">
+            <h2>API Endpoints</h2>
+            <a class="api-link" href="./odata/v4/partner-mgmt/$metadata">Partner Mgmt $metadata</a>
+            <a class="api-link" href="./odata/v4/partner-mgmt/ExternalServiceProviders">ESPs</a>
+            <a class="api-link" href="./odata/v4/partner-mgmt/PendingOrders">Orders</a>
+            <a class="api-link" href="./odata/v4/partner-mgmt/BudgetPlanning">Budget</a>
+            <a class="api-link" href="./odata/v4/admin/$metadata">Admin $metadata</a>
+            <a class="api-link" href="./odata/v4/admin/Capabilities">Capabilities</a>
+        </div>
+    </div>
+</body>
+</html>
